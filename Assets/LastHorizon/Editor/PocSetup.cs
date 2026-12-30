@@ -45,7 +45,15 @@ namespace LastHorizon {
                 world.litShader = Shader.Find("Universal Render Pipeline/Lit");
                 EditorSceneManager.SaveScene(scene, ScenePath);
             } else {
-                EditorSceneManager.OpenScene(ScenePath);
+                var scene = EditorSceneManager.OpenScene(ScenePath);
+                var world = Object.FindFirstObjectByType<PocWorld>();
+                if (!world) world = new GameObject("Coastal Highway").AddComponent<PocWorld>();
+                if (!world.litShader) {
+                    world.litShader = Shader.Find("Universal Render Pipeline/Lit");
+                    EditorUtility.SetDirty(world);
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    EditorSceneManager.SaveScene(scene);
+                }
             }
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             PlayerSettings.productName = "The Last Horizon";

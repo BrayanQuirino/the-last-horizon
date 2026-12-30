@@ -7,7 +7,18 @@ First iteration of an original mobile coast-to-coast racing game. This is **Unit
 - Landscape touch HUD, speed, progress and timer, four experimental camera positions.
 - URP setup and an optional prefab slot for an authorized vehicle visual. The basic original coupe is a temporary primitive placeholder, **not a Toyota GR Supra or production-quality art**.
 
-## Build the PWA on Windows, Mac or Linux (first delivery)
+## Cloud build (preferred)
+Unity Build Automation can compile this project without installing Unity on the owner's computer.
+- Source: https://github.com/BrayanQuirino/the-last-horizon.git, branch main; project path repository root.
+- Unity version: 6000.0.38f1 (or an explicitly approved compatible version if unavailable).
+- Platform: WebGL/Web; release build; manual scheduling for the PoC.
+- Advanced settings > Pre-export method: `LastHorizon.CloudBuildHooks.PreExport`.
+- Scene list: use the committed Editor Build Settings, or explicitly select `LastHorizon/Scenes/CoastalHighway.unity` relative to Assets.
+- Disable all automated tests. Do not enable paid capacity or auto-build without authorization.
+- After a successful export, publish the complete WebGL directory to `play/` on main (including its PWA manifest, service worker and compiled files), not the ZIP itself. GitHub Pages serves it. Do not publish credentials; account authorization stays in the Unity Dashboard.
+- Cloud account, source authorization, and first build remain pending until the owner authorizes the service. No cloud compilation has been performed.
+
+## Build the PWA on Windows, Mac or Linux (fallback)
 1. Install the matching Unity editor from Unity Hub with **Web Build Support**.
 2. Open the repository root in Unity Hub. In File > Build Profiles, switch to Web.
 3. Choose **Last Horizon > Build Web PWA**. This prepares the scene, selects Unity's built-in PWA template, enables gzip with decompression fallback for static hosting, and builds locally to the ignored Builds/Web folder.
