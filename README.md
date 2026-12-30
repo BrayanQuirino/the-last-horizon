@@ -1,5 +1,5 @@
 # The Last Horizon — PoC 0.1.0
-First iteration of an original mobile coast-to-coast racing game. This is **Unity source, not an installable build**. No automated GitHub workflows or tests are configured. The first device target is iPhone.
+First iteration of an original mobile coast-to-coast racing game. This is **Unity source, not an installable build**. No automated GitHub workflows or tests are configured. The first device target is iPhone via Safari/PWA.
 
 ## Included
 - Original stylized 1.8 km Pacific-coast-inspired route with curves, cliff, water, trees, lane markings and barriers.
@@ -7,7 +7,15 @@ First iteration of an original mobile coast-to-coast racing game. This is **Unit
 - Landscape touch HUD, speed, progress and timer, four experimental camera positions.
 - URP setup and an optional prefab slot for an authorized vehicle visual. The basic original coupe is a temporary primitive placeholder, **not a Toyota GR Supra or production-quality art**.
 
-## Open and build on a Mac
+## Build the PWA on Windows, Mac or Linux (first delivery)
+1. Install the matching Unity editor from Unity Hub with **Web Build Support**.
+2. Open the repository root in Unity Hub. In File > Build Profiles, switch to Web.
+3. Choose **Last Horizon > Build Web PWA**. This prepares the scene, selects Unity's built-in PWA template, enables gzip with decompression fallback for static hosting, and builds locally to the ignored Builds/Web folder.
+4. Only after Unity reports a successful build, copy the entire contents of Builds/Web into the repository's play/ directory, replacing the previous release output. Keep all generated files together. Check GitHub's file-size limits before publishing. Commit the complete output to main; Pages publishes from the root with .nojekyll. Do not add any Git LFS pointers to the served build.
+5. Open https://brayanquirino.github.io/the-last-horizon/ in Safari, tap Play when the build is available, then use Share > Add to Home Screen if desired. Gameplay and performance on iOS are unverified.
+6. GitHub does not compile Unity source automatically. No GitHub test or build workflow has been added.
+
+## Optional native iOS build on a Mac
 1. Install Unity Hub, Unity 6.0 LTS editor **6000.0.38f1** with iOS Build Support, and Xcode supporting the target iPhone's iOS version.
 2. Clone this repo and open its root in Unity Hub. Allow package import. If Unity asks to switch input systems, keep the old Input Manager enabled (or Both) for the EventSystem.
 3. Select **Last Horizon > Prepare PoC**. This creates the URP renderer asset and playable scene. Do not hand-edit the generated assets before this first step.
